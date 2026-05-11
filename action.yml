@@ -1,0 +1,30 @@
+name: skill-doctor-pro
+description: Lint Claude Code skills and gate PRs on quality score
+author: skill-doctor-pro
+
+inputs:
+  path:
+    description: Path to skills folder
+    required: false
+    default: skills/
+  min-score:
+    description: Minimum score threshold (0–100). PRs below this score are blocked.
+    required: false
+    default: "70"
+  target:
+    description: Target schema (claude or codex)
+    required: false
+    default: claude
+
+runs:
+  using: docker
+  image: Dockerfile
+  env:
+    GITHUB_TOKEN: ${{ github.token }}
+    SKILL_DOCTOR_PATH: ${{ inputs.path }}
+    SKILL_DOCTOR_MIN_SCORE: ${{ inputs.min-score }}
+    SKILL_DOCTOR_TARGET: ${{ inputs.target }}
+
+branding:
+  icon: activity
+  color: blue
